@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorry</title>
+<style>
+:root{--bg:#160a1c;--bg2:#2b1030;--ink:#fff0f4;--soft:#d3a9bc;--rose:#ff5c8a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff1f4;--bg2:#ffd9e3;--ink:#3a1626;--soft:#8c5a6f;--rose:#e0306a;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#160a1c;--bg2:#2b1030;--ink:#fff0f4;--soft:#d3a9bc;--rose:#ff5c8a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 35%,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;position:relative}
+.glow{position:fixed;border-radius:50%;filter:blur(40px);background:var(--rose);opacity:.16;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.glow:nth-child(1){width:220px;height:220px;left:-60px;top:12%}
+.glow:nth-child(2){width:300px;height:300px;right:-100px;bottom:8%;animation-delay:-5s}
+.glow:nth-child(3){width:160px;height:160px;left:55%;top:-40px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(30px,-40px) scale(1.15)}}
+main{max-width:540px;width:100%;position:relative;z-index:1}
+#tap{font:700 1.3rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1em;color:#fff;background:var(--rose);border:0;border-radius:50%;width:180px;height:180px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;animation:beat 1.6s ease-in-out infinite;box-shadow:0 0 50px rgba(255,92,138,.45)}
+#tap span{font-size:2.2rem}
+#tap:active{transform:scale(.92)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.07)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+.fade{opacity:0;transform:translateY(12px);transition:opacity 1.2s ease,transform 1.2s ease}
+.fade.in{opacity:1;transform:none}
+#msg{display:none}
+#msg.show{display:block}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);margin:0 0 .15em;line-height:1.1;font-weight:400;text-shadow:0 0 30px rgba(255,92,138,.5)}
+p{font-size:1.45rem;font-style:italic;color:var(--soft);margin:.2em 0 0;line-height:1.4}
+#l4{color:var(--ink);margin-top:.7em;min-height:2.2em}
+.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:1.4em;min-height:60px}
+.btn{font:600 1.05rem system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:999px;padding:14px 30px;cursor:pointer;border:2px solid var(--rose);transition:transform .2s}
+#yes{background:var(--rose);color:#fff}
+#no{background:transparent;color:var(--rose)}
+#tap:focus-visible,.btn:focus-visible,#mute:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;display:none;background:transparent;border:2px solid var(--rose);color:var(--rose);border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;z-index:2}
+.heart{position:fixed;bottom:-30px;font-size:24px;pointer-events:none;animation:up 4.5s linear forwards;z-index:0}
+@keyframes up{to{transform:translateY(-112vh) rotate(25deg);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3}
+.win h1{animation:beat 1.6s ease-in-out infinite}
+#count{display:none;font-size:7rem;line-height:1;color:var(--rose);text-shadow:0 0 40px rgba(255,92,138,.6)}
+.tick{animation:tick 1s ease-out}
+@keyframes tick{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+#promises{display:none;margin-top:1.3em;gap:10px;justify-content:center;flex-wrap:wrap}
+#promises.show{display:flex}
+#promises span{border:1px solid var(--rose);border-radius:999px;padding:8px 16px;font:500 .95rem system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);opacity:0;animation:chip 1s ease forwards}
+#promises span:nth-child(1){animation-delay:.5s}
+#promises span:nth-child(2){animation-delay:1.3s}
+#promises span:nth-child(3){animation-delay:2.1s}
+@keyframes chip{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#promises span{opacity:1;animation:none}}
+.pop{bottom:auto;animation:pop 1.2s ease-out forwards}
+@keyframes pop{to{transform:translateY(-90px) scale(1.5);opacity:0}}
+#letter{position:fixed;inset:0;background:rgba(10,3,14,.78);display:none;align-items:center;justify-content:center;padding:24px;z-index:5}
+#letter.open{display:flex}
+.card{background:var(--bg2);color:var(--ink);border:1px solid var(--rose);border-radius:20px;padding:28px 24px;max-width:460px;text-align:left;box-shadow:0 0 60px rgba(255,92,138,.35)}
+.card p{color:var(--ink);font-style:normal;font-size:1.15rem;line-height:1.6;margin:0 0 .9em}
+.card .btn{background:var(--rose);color:#fff;display:block;margin:.6em auto 0}
+@media (prefers-reduced-motion:reduce){#tap,.glow{animation:none}.heart{display:none}.fade{transition:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="glow"></div><div class="glow"></div>
+<main>
+  <button id="tap" type="button"><span>♥</span>TAPE</button>
+  <div id="count" class="tick" aria-live="assertive"></div>
+  <div id="msg" aria-live="polite">
+    <h1 class="fade" id="l1">Safaa,</h1>
+    <h1 class="fade" id="l2">I’m sorry 💔</h1>
+    <p class="fade" id="l3">twa7shtk</p>
+    <p class="fade" id="l4">aji nrj3o rani twa7shtk bzaff wlh</p>
+    <div class="row fade" id="row">
+      <button class="btn" id="yes" type="button">Yes 💗</button>
+      <button class="btn" id="no" type="button">No</button>
+    </div>
+    <button class="btn" id="letterBtn" type="button" style="display:none;margin-top:1.4em">💌 Read my message</button>
+    <div id="promises"><span>I’ll listen more 🎧</span><span>I’ll be kinder 🌷</span><span>I won’t take you for granted 💎</span></div>
+    <p id="since" style="display:none;font-size:1rem;margin-top:1.3em"></p>
+  </div>
+  <div id="letter" role="dialog" aria-modal="true">
+    <div class="card">
+      <p>Safaa</p>
+      <p>I know I hurt you,sm7i leya earf rassi ghlat ms ti9i beya wlh ma acceptetha rh deja kant w mashfthash twa7shtk bzafff</p>
+      <p>twa7sht sawtk, da7ktk, kolshy fek❤️.</p>
+      <button class="btn" id="closeLetter" type="button">Close 💗</button>
+    </div>
+  </div>
+</main>
+<canvas id="fx"></canvas>
+<button id="mute" type="button" aria-label="Pause music">🔊</button>
+<script>
+var $=function(id){return document.getElementById(id)};
+var tap=$('tap'),msg=$('msg'),yes=$('yes'),no=$('no'),muteBtn=$('mute');
+
+/* ---------- Music: slow, sad, A minor ---------- */
+var ac=null,out=null,lp=null,sad=true,muted=false,started=false;
+function note(f,t,d,v){
+  var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();
+  o.type='triangle';o.frequency.value=f;
+  o2.type='sine';o2.frequency.value=f*2;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(v,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g);o2.connect(g);g.connect(out);
+  o.start(t);o2.start(t);o.stop(t+d+0.1);o2.stop(t+d+0.1);
+}
+var Em=[82.41,164.81,196,246.94],C=[130.81,196,261.63,329.63],G=[98,196,246.94,293.66],
+    D=[73.42,146.83,185,220],Am=[110,220,261.63,329.63],B=[123.47,246.94,311.13,370];
+var chords=[Em,C,G,D,Am,Em,B,Em];
+var tune=[
+  [[783.99,0,3],[739.99,3,1.5],[659.25,4.5,1.5]],
+  [[659.25,0,2.25],[783.99,2.25,.75],[659.25,3,3]],
+  [[587.33,0,3],[493.88,3,1.5],[587.33,4.5,1.5]],
+  [[739.99,0,3],[587.33,3,3]],
+  [[523.25,0,2.25],[659.25,2.25,.75],[523.25,3,3]],
+  [[493.88,0,3],[659.25,3,3]],
+  [[622.25,0,3],[493.88,3,1.5],[554.37,4.5,1.5]],
+  [[659.25,0,6]]
+];
+var pat=[0,1,2,3,2,1,3,2],STEP=.75,BAR=6;
+function loop(){
+  if(!sad)return;
+  var t=ac.currentTime+.1;
+  chords.forEach(function(c,i){
+    var s=t+i*BAR;
+    pat.forEach(function(p,j){note(c[p],s+j*STEP,3,p===0?.16:.08);});
+    tune[i].forEach(function(m){note(m[0],s+m[1],m[2]+1.2,.12);});
+  });
+  setTimeout(loop,chords.length*BAR*1000);
+}
+function startMusic(){
+  if(started)return;
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    ac=new AC();if(ac.state==='suspended')ac.resume();
+    try{var sa=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');sa.loop=true;var pr=sa.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e2){}
+    out=ac.createGain();out.gain.value=.9;
+    lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1900;
+    var boost=ac.createGain();boost.gain.value=2.6;
+    var comp=ac.createDynamicsCompressor();
+    boost.connect(comp);comp.connect(ac.destination);
+    out.connect(lp);lp.connect(boost);
+    [[.31,.38],[.57,.28]].forEach(function(r){
+      var dl=ac.createDelay();dl.delayTime.value=r[0];
+      var fb=ac.createGain();fb.gain.value=r[1];
+      lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(boost);
+    });
+    started=true;loop();
+  }catch(e){}
+}
+var HC=[[130.81,261.63,329.63,392],[98,246.94,293.66,392],[110,261.63,329.63,440],[87.31,261.63,349.23,440]];
+var HT=[[[783.99,0,.9],[659.25,.9,.9],[783.99,1.8,.9],[1046.5,2.7,.9]],[[987.77,0,.9],[783.99,.9,.9],[587.33,1.8,.9],[783.99,2.7,.9]],[[880,0,.9],[659.25,.9,.9],[880,1.8,.9],[1318.5,2.7,.9]],[[1046.5,0,.9],[880,.9,.9],[698.46,1.8,.9],[880,2.7,.9]]];
+function happy(){
+  if(!ac||!out)return;
+  sad=false;
+  var n=ac.currentTime;
+  out.gain.cancelScheduledValues(n);
+  out.gain.setValueAtTime(out.gain.value,n);
+  out.gain.linearRampToValueAtTime(0.0001,n+1.2);
+  out=ac.createGain();out.gain.value=.9;out.connect(lp);
+  (function h(){
+    var t=ac.currentTime+.3;
+    for(var r=0;r<2;r++)HC.forEach(function(c,i){
+      var s=t+(r*4+i)*3.6;
+      [0,1,2,3,2,1,2,3].forEach(function(p,j){note(c[p],s+j*.45,1.6,p===0?.15:.09);});
+      HT[i].forEach(function(m){note(m[0],s+m[1],m[2]+.6,.11);});
+    });
+    setTimeout(h,8*3.6*1000);
+  })();
+}
+muteBtn.addEventListener('click',function(){
+  if(!ac)return;
+  muted=!muted;
+  if(muted){ac.suspend();muteBtn.textContent='🔇';}else{ac.resume();muteBtn.textContent='🔊';}
+});
+
+/* ---------- Hearts ---------- */
+function hearts(n){
+  for(var i=0;i<n;i++){
+    var h=document.createElement('span');
+    h.className='heart';h.textContent=['💗','💖','💕','🩷'][i%4];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(18+Math.random()*16)+'px';
+    h.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(h);
+    setTimeout(function(x){x.remove()},6500,h);
+  }
+}
+
+/* ---------- Story ---------- */
+function reveal(ids,gap,start){
+  ids.forEach(function(id,i){
+    setTimeout(function(){$(id).classList.add('in')},start+i*gap);
+  });
+}
+tap.addEventListener('click',function(){
+  startMusic();
+  muteBtn.style.display='block';
+  tap.style.display='none';
+  var c=$('count'),n=3;
+  c.style.display='block';c.textContent=n;
+  var iv=setInterval(function(){
+    n--;
+    if(n>0){
+      c.textContent=n;c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick');
+    }else{
+      clearInterval(iv);c.style.display='none';
+      msg.classList.add('show');
+      hearts(14);
+      setInterval(function(){hearts(3)},3000);
+      reveal(['l1','l2','l3','l4','row'],1600,150);
+    }
+  },1000);
+});
+
+/* ---------- Yes / No ---------- */
+var fx=$('fx'),ctx=fx.getContext('2d'),parts=[],fxOn=false;
+function burst(x,y){
+  var col=['#ff5c8a','#ffd166','#fff0f4','#ff9ec0'];
+  for(var i=0;i<60;i++){
+    var a=Math.random()*6.283,s=2+Math.random()*4;
+    parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70+Math.random()*30,c:col[i%4]});
+  }
+}
+function frame(){
+  ctx.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(function(p){return p.l>0});
+  parts.forEach(function(p){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l--;
+    ctx.globalAlpha=Math.max(p.l/60,0);ctx.fillStyle=p.c;
+    ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,6.283);ctx.fill();
+  });
+  if(fxOn||parts.length)requestAnimationFrame(frame);
+}
+function fireworks(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  fx.width=innerWidth;fx.height=innerHeight;
+  fxOn=true;frame();
+  var n=0,iv=setInterval(function(){
+    burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4));
+    if(++n>14){clearInterval(iv);fxOn=false;}
+  },650);
+}
+yes.addEventListener('click',function(){
+  $('l1').textContent='kanbgheek';
+  $('l2').textContent='safaa💗';
+  $('l3').textContent='a zeen dyali';
+  $('l4').textContent='💞';
+  $('l4').style.color='var(--rose)';
+  $('row').style.display='none';
+  msg.classList.add('win');
+  setTimeout(function(){$('letterBtn').style.display='inline-block'},2500);
+  $('promises').classList.add('show');
+  $('since').textContent='Our new start begins '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('since').style.display='block';
+  hearts(60);
+  fireworks();
+  happy();
+});
+var pleas=['yk yk','Ayayayayayay😓, lah yhdek🙂','Safaa🙂','Waaaa Safaaa🙂','taban lk (mal9itsh emoji bash nfaki lk hhhh),mhm lah yhdek'],pi=0,ys=1;
+function dodge(){
+  no.style.position='relative';
+  no.style.left=(Math.random()*120-60)+'px';
+  no.style.top=(Math.random()*60-30)+'px';
+}
+no.addEventListener('mouseenter',dodge);
+no.addEventListener('click',function(){
+  dodge();
+  $('l4').textContent=pleas[Math.min(pi,pleas.length-1)];
+  pi++;
+  ys=Math.min(ys+.12,1.6);
+  yes.style.transform='scale('+ys+')';
+  hearts(6);
+});
+var typing=0;
+$('letterBtn').addEventListener('click',function(){
+  $('letter').classList.add('open');
+  var ps=[].slice.call(document.querySelectorAll('#letter p'));
+  if(!ps[0].dataset.t){ps.forEach(function(p){p.dataset.t=p.textContent;});}
+  var id=++typing;
+  ps.forEach(function(p){p.textContent='';});
+  var i=0,j=0;
+  (function step(){
+    if(id!==typing||i>=ps.length)return;
+    var t=ps[i].dataset.t;
+    if(j<t.length){ps[i].textContent=t.slice(0,++j);setTimeout(step,28);}
+    else{i++;j=0;setTimeout(step,350);}
+  })();
+});
+$('closeLetter').addEventListener('click',function(){$('letter').classList.remove('open')});
+document.addEventListener('pointerdown',function(e){
+  if(!msg.classList.contains('show'))return;
+  var h=document.createElement('span');
+  h.className='heart pop';h.textContent='💗';
+  h.style.left=(e.clientX-12)+'px';h.style.top=(e.clientY-12)+'px';h.style.bottom='auto';
+  document.body.appendChild(h);
+  setTimeout(function(){h.remove()},1300);
+});
+</script>
+</body>
+</html>
